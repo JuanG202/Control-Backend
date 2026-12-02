@@ -12,8 +12,7 @@ const connectDB = async () => {
   } catch (error) {
 
     console.error("❌ ERROR CONEXION");
-    console.error(error.name);
-    console.error(error.message);
+    console.error(error);
 
   }
 };
