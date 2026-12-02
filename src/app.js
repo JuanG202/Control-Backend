@@ -18,9 +18,9 @@ app.get("/api/test", (req, res) => {
     mensaje: "Backend funcionando"
   });
 });
-app.use("/api/auth", require("./routes/authRoutes"));
+/*app.use("/api/auth", require("./routes/authRoutes"));*/
 app.use("/api/movimientos", require("./routes/movimientoRoutes"));
 app.use("/api/servicios", require("./routes/servicioRoutes"));
-app.use("/api", require("./routes/productoRoutes")); // 👈 FIX
+app.use("/api", require("./routes/productoRoutes")); // 
 
 module.exports = app;
