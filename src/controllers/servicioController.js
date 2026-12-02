@@ -2,20 +2,20 @@ const Servicio = require("../models/Servicio");
 
 exports.crear = async (req, res) => {
   try {
-    const { nombre, precio, userId } = req.body;
+
+    const { nombre, precio } = req.body;
 
     const servicio = await Servicio.create({
       nombre,
-      precio,
-      userId
+      precio
     });
 
     res.json(servicio);
+
   } catch (error) {
-    res.status(500).json({ error: "Error al crear servicio" });
+    res.status(500).json({ error: error.message });
   }
 };
-
 exports.obtener = async (req, res) => {
   try {
 
