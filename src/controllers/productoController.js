@@ -14,9 +14,7 @@ exports.crearProducto = async (req, res) => {
 /* ───────── OBTENER PRODUCTOS POR USUARIO ───────── */
 exports.obtenerProductos = async (req, res) => {
   try {
-    const productos = await Producto.find({
-      userId: req.params.userId
-    });
+    const productos = await Producto.find();
 
     res.json(productos);
   } catch (error) {

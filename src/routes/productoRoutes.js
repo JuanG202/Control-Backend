@@ -8,7 +8,7 @@ const controller = require("../controllers/productoController");
 router.post("/productos", controller.crearProducto);
 
 // Obtener productos por usuario
-router.get("/productos/:userId", controller.obtenerProductos);
+router.get("/productos", controller.obtenerProductos);
 
 // Eliminar producto
 router.delete("/productos/:id", controller.eliminarProducto);
