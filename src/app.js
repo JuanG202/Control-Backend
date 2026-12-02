@@ -5,7 +5,8 @@ const app = express();
 
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://control-frontend-mu.vercel.app"
+  "https://control-frontend-mu.vercel.app",
+  "https://gestion-de-equipos-mu.vercel.app/"
 ];
 
 app.use(cors({
