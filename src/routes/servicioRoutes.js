@@ -3,6 +3,6 @@ const router = express.Router();
 const ctrl = require("../controllers/servicioController");
 
 router.post("/", ctrl.crear);
-router.get("/:userId", ctrl.obtener);
+router.get("/", ctrl.obtener);
 
 module.exports = router;

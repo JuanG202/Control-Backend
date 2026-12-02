@@ -18,10 +18,14 @@ exports.crear = async (req, res) => {
 
 exports.obtener = async (req, res) => {
   try {
-    const { userId } = req.params;
-    const servicios = await Servicio.find({ userId });
+
+    const servicios = await Servicio.find();
+
     res.json(servicios);
+
   } catch (error) {
-    res.status(500).json({ error: "Error al obtener servicios" });
+    res.status(500).json({
+      error: error.message
+    });
   }
 };
