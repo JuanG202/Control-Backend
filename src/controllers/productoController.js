@@ -1,4 +1,5 @@
 const Producto = require("../models/Producto");
+const mongoose = require("mongoose");
 
 /* ───────── CREAR PRODUCTO ───────── */
 exports.crearProducto = async (req, res) => {
@@ -14,11 +15,20 @@ exports.crearProducto = async (req, res) => {
 /* ───────── OBTENER PRODUCTOS POR USUARIO ───────── */
 exports.obtenerProductos = async (req, res) => {
   try {
+
+    console.log("Estado Mongo:", mongoose.connection.readyState);
+
     const productos = await Producto.find();
 
     res.json(productos);
+
   } catch (error) {
-    res.status(500).json({ error: error.message });
+
+    console.error(error);
+
+    res.status(500).json({
+      error: error.message
+    });
   }
 };
 
