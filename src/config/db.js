@@ -3,17 +3,16 @@ const mongoose = require("mongoose");
 const connectDB = async () => {
   try {
 
-    console.log("Conectando...");
+    console.log("URI EXISTS:", !!process.env.MONGO_URI);
 
-    await mongoose.connect(process.env.MONGO_URI, {
-      serverSelectionTimeoutMS: 5000
-    });
+    await mongoose.connect(process.env.MONGO_URI);
 
-    console.log("MongoDB conectado");
+    console.log("✅ Mongo conectado");
 
   } catch (error) {
 
-    console.error("ERROR MONGODB:");
+    console.error("❌ ERROR CONEXION");
+    console.error(error.name);
     console.error(error.message);
 
   }
