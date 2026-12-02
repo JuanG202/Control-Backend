@@ -3,32 +3,21 @@ const cors = require("cors");
 
 const app = express();
 
-const allowedOrigins = [
-  "http://localhost:5173",
-  "https://control-frontend-mu.vercel.app",
-  "https://gestion-de-equipos-mu.vercel.app"
-];
+app.use(cors());
 
-app.use(cors({
-  origin: function (origin, callback) {
-    
-    if (!origin) return callback(null, true);
 
-    if (allowedOrigins.includes(origin)) {
-      return callback(null, true);
-    } else {
-      return callback(new Error("CORS no permitido"));
-    }
-  },
-  methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
-  allowedHeaders: ["Content-Type", "Authorization"],
-  credentials: true
-}));
 
 
 app.use(express.json());
 
 // Rutas
+
+app.get("/api/test", (req, res) => {
+  res.json({
+    ok: true,
+    mensaje: "Backend funcionando"
+  });
+});
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/movimientos", require("./routes/movimientoRoutes"));
 app.use("/api/servicios", require("./routes/servicioRoutes"));
