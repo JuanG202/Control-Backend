@@ -1,4 +1,4 @@
-const User = require("../models/Usuario");
+/*const User = require("../models/Usuario");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
@@ -44,4 +44,4 @@ exports.login = async (req, res) => {
   } catch (error) {
     res.status(500).json({ error: "Error servidor" });
   }
-};
+};*/
